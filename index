@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Katakana Flashcards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    .kana {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 80%;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kana" id="kana">ア</div>
+    <input type="text" id="answer" placeholder="Type romaji..." />
+    <br />
+    <button onclick="checkAnswer()">Submit</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const flashcards = [
+      { kana: "ア", answer: "a" },
+      { kana: "イ", answer: "i" },
+      { kana: "ウ", answer: "u" },
+      { kana: "エ", answer: "e" },
+      { kana: "オ", answer: "o" }
+    ];
+
+    let currentIndex = 0;
+
+    function loadCard() {
+      document.getElementById("kana").textContent = flashcards[currentIndex].kana;
+      document.getElementById("answer").value = "";
+      document.getElementById("result").textContent = "";
+    }
+
+    function checkAnswer() {
+      const userInput = document.getElementById("answer").value.toLowerCase().trim();
+      const correctAnswer = flashcards[currentIndex].answer;
+
+      if (userInput === correctAnswer) {
+        document.getElementById("result").textContent = "Correct!";
+        currentIndex = (currentIndex + 1) % flashcards.length;
+        setTimeout(loadCard, 500);
+      } else {
+        document.getElementById("result").textContent = "Try again";
+      }
+    }
+
+    // Initialize
+    loadCard();
+  </script>
+</body>
+</html>
